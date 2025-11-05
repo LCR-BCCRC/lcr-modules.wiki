@@ -66,28 +66,3 @@ below contains for examples for each level.
 alt="/images/module_levels.png" />
 <figcaption>Module Levels</figcaption>
 </figure>
-
-<div class="toctree" maxdepth="4" hidden="" caption="For Users">
-
-for_users.md
-
-</div>
-
-<div class="toctree" maxdepth="4" hidden="" caption="For Developers">
-
-for_developers.md
-
-</div>
-
-<div class="toctree" maxdepth="4" hidden="" glob="" caption="Oncopipe">
-
-oncopipe/\*
-
-</div>
-
-<div class="toctree" maxdepth="4" hidden=""
-caption="Frequently Asked Questions">
-
-faq.md
-
-</div>
