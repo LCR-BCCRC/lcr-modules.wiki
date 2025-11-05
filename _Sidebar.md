@@ -1,6 +1,6 @@
 # Documentation
 
-- [Welcome](Welcome)
+- [Welcome](Home)
 
 ## [For Users](for_users)
 - [Getting Started](for_users#getting-started)
