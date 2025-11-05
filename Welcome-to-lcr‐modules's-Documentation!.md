@@ -1,4 +1,3 @@
-# Welcome to lcr-modules's Documentation!
 
 ## Getting Started With lcr-modules
 
