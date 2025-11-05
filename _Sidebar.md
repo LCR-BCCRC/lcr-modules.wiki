@@ -1,6 +1,6 @@
 # Documentation
 
-- [Welcome](Welcome-to-lcr‐modules's-Documentation!)
+- [Welcome](Home)
 
 ## [For Users](for_users)
 - [Getting Started](for_users#getting-started)
@@ -11,5 +11,6 @@
 - [Snakemake Commands](for_users#snakemake-commands)
 - [Advanced Usage](for_users#advanced-usage)
 
-- [For Developers](for_developers)
-- [FAQ](faq)
+## [For Developers](for_developers)
+
+## [FAQ](faq)
