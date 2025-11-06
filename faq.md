@@ -1,4 +1,4 @@
-# How do I handle a conda environment that fails to build? {#faq-conda-fail}
+# How do I handle a conda environment that fails to build?
 
 While conda brings us much closer to computational reproducibility, it
 isn't perfect. Issues arise when conda packages are removed from
@@ -26,7 +26,7 @@ order:
     in the YAML file) and ensure they are available in your `PATH`
     environment variable.
 
-# What does the underscore prefix mean? {#faq-underscore}
+# What does the underscore prefix mean?
 
 The underscore prefix is mainly used to avoid name conflicts. This
 convention is borrowed from Python. For instance,
@@ -46,14 +46,14 @@ prefix is used for dictionary keys with special behaviour, such as the
 configuration is stored under the `_shared` key, which is done to avoid
 clashing with a potential module called `shared`.
 
-# What is the difference between `op.relative_symlink()` and `os.symlink()`? {#faq-symlink}
+# What is the difference between `op.relative_symlink()` and `os.symlink()`?
 
 Behind the scenes, `op.relative_symlink()` uses `os.symlink()` while
 ensuring that the symlinks are relative and correct regardless of the
 current working directory. This is equivalent to the `-r` option on
 modern version of the `ln` command-line tool.
 
-# Why am I running into a `NameError: name 'CFG' is not defined` exception? {#faq-cfg-nameerror}
+# Why am I running into a `NameError: name 'CFG' is not defined` exception?
 
 Each module creates a `CFG` variable as a convenient but temporary
 pointer to the module configuration (*i.e.*
@@ -81,7 +81,7 @@ just use the `config` object directly. For example:
 lambda w: config["lcr-modules"]["<module_name>"][w.genome_build]["some_ref"]
 ```
 
-# How do I specify the available memory per thread for a command-line tool? {#faq-memory-per-thread}
+# How do I specify the available memory per thread for a command-line tool?
 
 The `mem_mb` resource is meant to represent the total amount of memory
 used by all threads of a given process. Some tools have command-line

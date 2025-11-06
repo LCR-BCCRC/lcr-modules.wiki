@@ -19,8 +19,8 @@
 
 ## [Frequently Asked Questions](faq)
 
-- [How do I handle a conda environment that fails to build?](faq#faq-conda-fail)
-- [What does the underscore prefix mean?](faq#faq-underscore)
-- [What is the difference between op.relative_symlink() and os.symlink()?](faq#faq-symlink)
-- [Why am I running into a NameError: name 'CFG' is not defined exception?](faq#faq-cfg-nameerror)
-- [How do I specify the available memory per thread for a command-line tool?](faq#faq-memory-per-thread)
+- [How do I handle a conda environment that fails to build?](faq#how-do-i-handle-a-conda-environment-that-fails-to-build)
+- [What does the underscore prefix mean?](faq#what-does-the-underscore-prefix-mean)
+- [What is the difference between op.relative_symlink() and os.symlink()?](faq#what-is-the-difference-between-oprelative_symlink-and-ossymlink)
+- [Why am I running into a NameError: name 'CFG' is not defined exception?](faq#why-am-i-running-into-a-nameerror-name-cfg-is-not-defined-exception)
+- [How do I specify the available memory per thread for a command-line tool?](faq#how-do-i-specify-the-available-memory-per-thread-for-a-command-line-tool)
