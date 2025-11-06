@@ -2,15 +2,15 @@
 
 ## Getting Started With lcr-modules
 
-- **Users:** Check out this `getting-started-user` guide and the [Demo
-  Project]().
-- **Contributors:** Check out this `getting-started-dev` guide and the
-  [lcr-modules repository]().
+- **Users:** Check out this [Getting started](for_users#getting-started) guide and the [Demo
+  Project](https://github.com/LCR-BCCRC/lcr-modules/blob/master/demo/).
+- **Contributors:** Check out this [Getting started](for_developers#getting-started) guide and the
+  [lcr-modules repository](https://github.com/LCR-BCCRC/lcr-modules).
 
 ## Installing oncopipe
 
 Due to active development of oncopipe, you should always install the
-development version of `oncopipe` from the [lcr-modules repository]().
+development version of `oncopipe` from the [lcr-modules repository](https://github.com/LCR-BCCRC/lcr-modules).
 This way, your installation will automatically update when you pull from
 GitHub.
 
@@ -25,7 +25,7 @@ This project aims to become a collection of standard analytical modules
 for genomic and transcriptomic data. Too often do we copy-paste from
 each other’s pipelines, which has several pitfalls:
 
-``` 
+```
 * Too much time spent on routine analyses           * Increased risk for hidden logical bugs
 * Duplicated effort within and between labs         * No consistently used pipelining tool
 * Inefficient dissemination of best practices       * Steep learning curve for new members
@@ -34,7 +34,7 @@ each other’s pipelines, which has several pitfalls:
 Fortunately, all of these problems can be solved with standardized
 analytical modules, and the benefits are many:
 
-``` 
+```
 * Projects can ramp up faster                       * Consistent intermediate/output files
 * Streamline efforts between labs                   * More reproducible analyses
 * Define analytical best practices                  * Easier-to-write methods
