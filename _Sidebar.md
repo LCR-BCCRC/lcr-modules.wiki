@@ -12,5 +12,15 @@
 - [Advanced Usage](for_users#advanced-usage)
 
 ## [For Developers](for_developers)
+- [Getting Started](for_developers#getting-started)
+- [Module Template](for_developers#module-template)
+- [Module Description](for_developers#module-description)
+- [Advanced Module Features](for_developers#advanced-module-features)
 
-## [FAQ](faq)
+## [Frequently Asked Questions](faq)
+
+- [How do I handle a conda environment that fails to build?](faq#faq-conda-fail)
+- [What does the underscore prefix mean?](faq#faq-underscore)
+- [What is the difference between op.relative_symlink() and os.symlink()?](faq#faq-symlink)
+- [Why am I running into a NameError: name 'CFG' is not defined exception?](faq#faq-cfg-nameerror)
+- [How do I specify the available memory per thread for a command-line tool?](faq#faq-memory-per-thread)
