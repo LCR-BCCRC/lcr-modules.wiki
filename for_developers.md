@@ -8,10 +8,10 @@ Tutorial]().
     already exists under the `modules/` directory. Then, check the
     [lcr-modules open issues]() to see if the module has already been
     proposed. If so, reach out to the assignee if there is one, or
-    assign yourself if it\'s unassigned. Otherwise, create a new issue
+    assign yourself if it's unassigned. Otherwise, create a new issue
     for the module and assign yourself.
 
-    > **Important:** Please make sure you're assigned to a GitHub issue
+    > **Important:** Please make sure you’re assigned to a GitHub issue
     > before you start developing the module to avoid duplicating
     > efforts.
 
@@ -42,9 +42,9 @@ Tutorial]().
     git clone https://github.com/LCR-BCCRC/lcr-scripts.git
     ```
 
-5.  Install the custom `oncopipe`{.interpreted-text role="py:mod"}
-    python package included in the [lcr-modules repository](), which
-    will also install dependencies such as `snakemake` and `pandas`.
+5.  Install the custom `oncopipe` python package included in the
+    [lcr-modules repository](), which will also install dependencies
+    such as `snakemake` and `pandas`.
 
     ``` bash
     cd lcr-modules/
@@ -65,9 +65,8 @@ Tutorial]().
     git push -u origin "module/<module_name>/1.0"
     ```
 
-7.  Create a new module based on the `module-template`{.interpreted-text
-    role="ref"}. Check out the `module-template`{.interpreted-text
-    role="ref"} section for details on the fields requested during
+7.  Create a new module based on the `module-template`. Check out the
+    `module-template` section for details on the fields requested during
     module creation.
 
     ``` bash
@@ -91,30 +90,25 @@ Tutorial]().
     git push origin "module/<module_name>/1.0"
     ```
 
-    :::: note
-    ::: title
-    Note
-    :::
-
-    **Testing Your Module**
-
-    There are different methods testing your module. One approach would
-    be to leverage the [Demo Project]() and the associated test data.
-    Adding to the [Demo Snakefile]() should be self-explanatory. This
-    method works if your module operates on the kind of samples included
-    in the [Test Data]().
-
-    Another approach to consider is testing on your own data. This might
-    be a good way to follow up on successful tests on the [Demo
-    Project](), which confirm that the syntax of the module works.
-    Running it on a larger dataset will confirm that the commands work
-    on a variety of samples and that the output is sensible.
-    ::::
+    > [!NOTE]
+    > **Testing Your Module**
+    >
+    > There are different methods testing your module. One approach
+    > would be to leverage the [Demo Project]() and the associated test
+    > data. Adding to the [Demo Snakefile]() should be self-explanatory.
+    > This method works if your module operates on the kind of samples
+    > included in the [Test Data]().
+    >
+    > Another approach to consider is testing on your own data. This
+    > might be a good way to follow up on successful tests on the [Demo
+    > Project](), which confirm that the syntax of the module works.
+    > Running it on a larger dataset will confirm that the commands work
+    > on a variety of samples and that the output is sensible.
 
 9.  When you are done with your module, commit any remaining changes and
-    merge the [master]{.title-ref} branch into your module branch. You
-    shouldn\'t have any merge conflicts since any new files should be
-    under new versions.
+    merge the <span class="title-ref">master</span> branch into your
+    module branch. You shouldn't have any merge conflicts since any new
+    files should be under new versions.
 
     ``` bash
     git merge master
@@ -136,87 +130,82 @@ Tutorial]().
 # Module Template
 
 While it is technically possible to create a new module without using
-the module template, it\'s not recommended because using the template
+the module template, it's not recommended because using the template
 will ensure that you are following the latest best practices for
 lcr-modules.
 
-When you run the command listed in the
-`getting-started-dev`{.interpreted-text role="ref"} instructions, you
-will be asked for the following information:
+When you run the command listed in the `getting-started-dev`
+instructions, you will be asked for the following information:
 
--   `module_name`: This field specifies the short name for the module.
-    The value provided here should match the value used for
-    `<module_name>` in the branch name when following the
-    `getting-started-dev`{.interpreted-text role="ref"} instructions.
+- `module_name`: This field specifies the short name for the module. The
+  value provided here should match the value used for `<module_name>` in
+  the branch name when following the `getting-started-dev` instructions.
 
-    > **Important:** This field should only consist of lowercase
-    > alphanumerical characters or underscores (*i.e.* no spaces).
+  > **Important:** This field should only consist of lowercase
+  > alphanumerical characters or underscores (*i.e.* no spaces).
 
--   `module_author`: This field specifies the full name of the person
-    who will write the module (presumably the person entering this
-    information).
+- `module_author`: This field specifies the full name of the person who
+  will write the module (presumably the person entering this
+  information).
 
--   `original_author`: This field specifies the full name of the person
-    who originally wrote the Snakefile or script that is being used to
-    inform the module. If the module is being written from scratch, this
-    field can be set to `N/A`.
+- `original_author`: This field specifies the full name of the person
+  who originally wrote the Snakefile or script that is being used to
+  inform the module. If the module is being written from scratch, this
+  field can be set to `N/A`.
 
--   `input_file_type` and `output_file_type`: These fields specify the
-    file type of the input and output files, respectively. Generally,
-    these values will be the file extensions (*e.g.* `bam`, `vcf`).
+- `input_file_type` and `output_file_type`: These fields specify the
+  file type of the input and output files, respectively. Generally,
+  these values will be the file extensions (*e.g.* `bam`, `vcf`).
 
-    > **Important**
-    >
-    > -   If there is more than one input file type, just list one of
-    >     them for now. The same applies for the output file type.
-    >     You'll be able to add more file types in the Snakefile based
-    >     on the existing structure.
-    > -   Each of these should only consist of lowercase alphanumerical
-    >     characters or underscores (*i.e.* no spaces).
-    > -   **level3-template** will ask for either `maf` or `seg`, as
-    >     these are the current two files types used for sample set
-    >     level analyses (see `what-are-modules`{.interpreted-text
-    >     role="ref"} for more details).
+  > **Important**
+  >
+  > - If there is more than one input file type, just list one of them
+  >   for now. The same applies for the output file type. You’ll be able
+  >   to add more file types in the Snakefile based on the existing
+  >   structure.
+  > - Each of these should only consist of lowercase alphanumerical
+  >   characters or underscores (*i.e.* no spaces).
+  > - **level3-template** will ask for either `maf` or `seg`, as these
+  >   are the current two files types used for sample set level analyses
+  >   (see `what-are-modules` for more details).
 
--   `module_run_per`: Possible values are `tumour` and `sample`. This
-    field determines whether the module is intended to be run once per
-    tumour (*e.g.* variant calling modules) or once per sample
-    regardless of tissue status (*e.g.* BAM alignment and processing)
+- `module_run_per`: Possible values are `tumour` and `sample`. This
+  field determines whether the module is intended to be run once per
+  tumour (*e.g.* variant calling modules) or once per sample regardless
+  of tissue status (*e.g.* BAM alignment and processing)
 
--   `seq_type.genome`, `seq_type.capture`, and `seq_type.mrna`: Possible
-    values are `omit`,`unpaired`, `matched_only`, `allow_unmatched`, and
-    `no_normal`, . These fields determine which sequencing data types
-    (`seq_type`) are intended as input for the module and whether each
-    `seq_type` is intended to be run in paired or unpaired mode, and if
-    in paired mode, whether to allow unmatched pairs. Select `omit` if a
-    `seq_type` is not applicable for the module or `unpaired` if you are
-    running the module once per sample. For more information on the last
-    three modes, check out the documentation for the
-    `oncopipe.generate_pairs`{.interpreted-text role="py:func"}
-    function. The fields correspond to whole genome, hybrid
-    capture-based, and RNA sequencing, respectively.
+- `seq_type.genome`, `seq_type.capture`, and `seq_type.mrna`: Possible
+  values are `omit`,`unpaired`, `matched_only`, `allow_unmatched`, and
+  `no_normal`, . These fields determine which sequencing data types
+  (`seq_type`) are intended as input for the module and whether each
+  `seq_type` is intended to be run in paired or unpaired mode, and if in
+  paired mode, whether to allow unmatched pairs. Select `omit` if a
+  `seq_type` is not applicable for the module or `unpaired` if you are
+  running the module once per sample. For more information on the last
+  three modes, check out the documentation for the
+  `oncopipe.generate_pairs` function. The fields correspond to whole
+  genome, hybrid capture-based, and RNA sequencing, respectively.
 
-    **Important**
+  **Important**
 
-    -   If you selected `sample` for `module_run_per`, then you should
-        use `unpaired` (or `omit`) here. If this is a paired analysis,
-        you should start over (cancel with Ctrl-C) and select `tumour`
-        for `module_run_per`.
-    -   If you selected `tumour` for `module_run_per`, you can select
-        `matched_only`, `allow_unmatched`, or `no_normal` depending on
-        whether the module is meant to be run on only matched
-        tumour-normal pairs, on potentially unmatched tumour-normal
-        pairs, or on tumours only.
+  - If you selected `sample` for `module_run_per`, then you should use
+    `unpaired` (or `omit`) here. If this is a paired analysis, you
+    should start over (cancel with Ctrl-C) and select `tumour` for
+    `module_run_per`.
+  - If you selected `tumour` for `module_run_per`, you can select
+    `matched_only`, `allow_unmatched`, or `no_normal` depending on
+    whether the module is meant to be run on only matched tumour-normal
+    pairs, on potentially unmatched tumour-normal pairs, or on tumours
+    only.
 
 # Module Description
 
 ## Module Structure
 
-When you create a new module using the
-`getting-started-user`{.interpreted-text role="ref"} instructions, you
-obtain the following files:
+When you create a new module using the `getting-started-user`
+instructions, you obtain the following files:
 
-```
+``` 
 modules/<module_name>
 ├── 1.0
 │   ├── <module_name>.smk
@@ -230,36 +219,33 @@ modules/<module_name>
 └── CHANGELOG.md
 ```
 
--   `<module_name>.smk`: This Snakefile contains the rules defining the
-    module. See `module-snakefile`{.interpreted-text role="ref"} below
-    for more details.
--   `config/default.yaml`: This configuration YAML file contains all of
-    the user-configurable options, such as input files, conda
-    environments, command-line options, cluster parameters, and the
-    pairing configuration (*i.e.* whether/how to run samples as
-    tumour-normal pairs).
--   `envs/`: This folder contains symlinks to individual conda
-    environment YAML files from the `envs/` directory, which is found in
-    the root of the repository. These conda environment are generally
-    tool-specific (*e.g.* `samtools`, `star`). Symlinks are used to keep
-    the repository lightweight and promote reuse of conda environments
-    between modules.
--   `etc/`: This folder can contain any accessory files required to run
-    the module, such as configuration files (see `manta` module version
-    2.0 for an example). For more details, check out the
-    `module-accessory-files-and-scripts`{.interpreted-text role="ref"}
-    section.
--   `schemas/`: This folder contains symlinks to individual schema YAML
-    files from the `schemas/` directory in the root of the repository.
-    These schemas determine the required columns in the samples table.
-    Every module should have the `base-1.0.yaml` schema as a minimum
-    requirement. For more information, check out the
-    `required-sample-metadata`{.interpreted-text role="ref"} section
-    below. Symlinks are used to keep the repository lightweight and
-    promote reuse of schemas between modules.
--   `CHANGELOG.md`: This file contains the release notes for the module.
-    These release notes should list the changes and the rationale for
-    each change.
+- `<module_name>.smk`: This Snakefile contains the rules defining the
+  module. See `module-snakefile` below for more details.
+- `config/default.yaml`: This configuration YAML file contains all of
+  the user-configurable options, such as input files, conda
+  environments, command-line options, cluster parameters, and the
+  pairing configuration (*i.e.* whether/how to run samples as
+  tumour-normal pairs).
+- `envs/`: This folder contains symlinks to individual conda environment
+  YAML files from the `envs/` directory, which is found in the root of
+  the repository. These conda environment are generally tool-specific
+  (*e.g.* `samtools`, `star`). Symlinks are used to keep the repository
+  lightweight and promote reuse of conda environments between modules.
+- `etc/`: This folder can contain any accessory files required to run
+  the module, such as configuration files (see `manta` module version
+  2.0 for an example). For more details, check out the
+  `module-accessory-files-and-scripts` section.
+- `schemas/`: This folder contains symlinks to individual schema YAML
+  files from the `schemas/` directory in the root of the repository.
+  These schemas determine the required columns in the samples table.
+  Every module should have the `base-1.0.yaml` schema as a minimum
+  requirement. For more information, check out the
+  `required-sample-metadata` section below. Symlinks are used to keep
+  the repository lightweight and promote reuse of schemas between
+  modules.
+- `CHANGELOG.md`: This file contains the release notes for the module.
+  These release notes should list the changes and the rationale for each
+  change.
 
 ## Module Snakefile
 
@@ -297,20 +283,18 @@ updates.
 There are a few standard components for the module setup and some
 optional components. Importing standard modules such as `os` (for the
 `os.remove()` function) is optional. On the other hand, importing the
-`oncopipe`{.interpreted-text role="py:mod"} module is required because
-it offers a suite of functions that greatly simplify the process of
-developing modules and facilitate configuration by the user. For
-brevity, the module is commonly imported with `import oncopipe as op`,
-which allows the functions to be accessible using the `op`
-prefix/namespace (*e.g.* `op.as_one_line()`).
+`oncopipe` module is required because it offers a suite of functions
+that greatly simplify the process of developing modules and facilitate
+configuration by the user. For brevity, the module is commonly imported
+with `import oncopipe as op`, which allows the functions to be
+accessible using the `op` prefix/namespace (*e.g.* `op.as_one_line()`).
 
-The `oncopipe.setup_module`{.interpreted-text role="py:func"} function
-call is also required. This function does most of the heavy-lifting
-behind the scenes to streamline the process of developing modules. The
-arguments are self-explanatory: `name` is the module name, `version` is
-the module version, and `subdirectories` is the output subdirectories,
-which will be numbered automatically by
-`oncopipe.setup_module`{.interpreted-text role="py:func"}.
+The `oncopipe.setup_module` function call is also required. This
+function does most of the heavy-lifting behind the scenes to streamline
+the process of developing modules. The arguments are self-explanatory:
+`name` is the module name, `version` is the module version, and
+`subdirectories` is the output subdirectories, which will be numbered
+automatically by `oncopipe.setup_module`.
 
 The first and last subdirectories must be `inputs` and `outputs`, and
 they will be numbered as `00-inputs` and `99-outputs`, respectively. You
@@ -318,7 +302,7 @@ should name the subdirectories after the tool name or the process,
 whatever is more evocative and specific (*e.g.* `star` over `align`, or
 `mark_dups` over `picard`).
 
-Also, it's worth noting that `lcr-modules` use a variant of semantic
+Also, it’s worth noting that `lcr-modules` use a variant of semantic
 versioning where major versions represent changes in the number of rules
 in the module (or changes in the relationship between rules), whereas
 minor versions reprsent changes in the configuration of the module
@@ -329,16 +313,16 @@ information on the `include` statement, you can refer to the [Snakemake
 Includes]() documentation. The `utils` module contains rules that are
 generally useful (*e.g.* BAM file sorting, BAM file indexing). It is
 meant to be included into another module after it has been configured
-with `oncopipe.setup_module`{.interpreted-text role="py:func"}. The
-reason for this is that `utils.smk` makes use of the `CFG` variable to
-make sure it doesn't interfere with other modules.
+with `oncopipe.setup_module`. The reason for this is that `utils.smk`
+makes use of the `CFG` variable to make sure it doesn’t interfere with
+other modules.
 
 Finally, the `localrules` statement is technically optional, but it is
 recommended to include it in every module. For more information, you can
 refer to the [Snakemake Local Rules]() documentation. Essentially, when
 snakemake submits jobs to a cluster, these rules are run locally
 instead. It is meant for quick rules (*e.g.* symlinking rules) that
-aren't computationally intensive and could potentially get stuck in the
+aren’t computationally intensive and could potentially get stuck in the
 cluster queue for much longer than they take to run.
 
 ``` python
@@ -384,10 +368,9 @@ Third, by symlinking the most important files in subdirectories with the
 same name (*i.e.* `99-outputs`), it makes it easier to archive those
 files (*e.g.* from scratch space to backed-up storage).
 
-You will notice that the `oncopipe.relative_symlink`{.interpreted-text
-role="py:func"} function is used in the rules below rather than the
-standard `os.symlink()` function. The different between the two function
-is explained here: `faq-symlink`{.interpreted-text role="ref"}.
+You will notice that the `oncopipe.relative_symlink` function is used in
+the rules below rather than the standard `os.symlink()` function. The
+different between the two function is explained here: `faq-symlink`.
 
 Below is the input and output rules for the `star` module. Because STAR
 operates on paired FASTQ files, we actually need to symlink two files
@@ -431,8 +414,8 @@ rule _star_output_bam:
 
 #### Target Rules
 
-Generally, the last rule of the module snakefile is the "master target
-rule". This rule is usually named `_<module_name>_all` (*e.g.*
+Generally, the last rule of the module snakefile is the “master target
+rule”. This rule is usually named `_<module_name>_all` (*e.g.*
 `_star_all`), and expands all of the output files (the files symlinked
 into `99-outputs`) using either the samples table (`CFG["samples"]`) or
 the runs table (`CFG["runs"]`) depending on whether the module is run
@@ -441,20 +424,17 @@ preview of each table and how each can be used in the target rule.
 
 ##### Using the Samples Table
 
-  ----------------------------------------------------------------------
-  sample_id       seq_type   patient_id   tissue_status   genome_build
-  --------------- ---------- ------------ --------------- --------------
-  TCRBOA7-T-RNA   mrna       TCRBOA7      tumour          grch37
-
-  ----------------------------------------------------------------------
+| sample_id     | seq_type | patient_id | tissue_status | genome_build |
+|---------------|----------|------------|---------------|--------------|
+| TCRBOA7-T-RNA | mrna     | TCRBOA7    | tumour        | grch37       |
 
 In the example below, since STAR is run on all RNA-seq BAM file, we are
 using the samples table, which has been automatically filtered for
-samples whose `seq_type` appears in the module's `pairing_config`. For
+samples whose `seq_type` appears in the module’s `pairing_config`. For
 more information on the `pairing_config`, check out
-`pairing-configuration`{.interpreted-text role="ref"}. Note the use of
-the `rules` variable that snakemake automatically generates for
-retrieving the output files from previous rules in the module.
+`pairing-configuration`. Note the use of the `rules` variable that
+snakemake automatically generates for retrieving the output files from
+previous rules in the module.
 
 ``` python
 rule _star_all:
@@ -469,26 +449,23 @@ rule _star_all:
 
 ##### Using the Runs Table
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  pair_status   tumour_sample_id   normal_sample_id   tumour_seq_type   normal_seq_type   tumour_patient_id   normal_patient_id   tumour_tissue_status   normal_tissue_status   tumour_genome_build   normal_genome_build
-  ------------- ------------------ ------------------ ----------------- ----------------- ------------------- ------------------- ---------------------- ---------------------- --------------------- ---------------------
-  matched       TCRBOA7-T-WEX      TCRBOA7-N-WEX      capture           capture           TCRBOA7             TCRBOA7             tumour                 normal                 grch37                grch37
-
-  no_normal     TCRBOA7-T-RNA                         mrna                                TCRBOA7                                 tumour                                        grch37
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| pair_status | tumour_sample_id | normal_sample_id | tumour_seq_type | normal_seq_type | tumour_patient_id | normal_patient_id | tumour_tissue_status | normal_tissue_status | tumour_genome_build | normal_genome_build |
+|----|----|----|----|----|----|----|----|----|----|----|
+| matched | TCRBOA7-T-WEX | TCRBOA7-N-WEX | capture | capture | TCRBOA7 | TCRBOA7 | tumour | normal | grch37 | grch37 |
+| no_normal | TCRBOA7-T-RNA |  | mrna |  | TCRBOA7 |  | tumour |  | grch37 |  |
 
 In this second example, taken from the `manta` module, we can see how
 the runs table (`CFG["runs"]`) is used to define the targets. Because
 the runs table lists tumour-normal pairs, each column from the samples
 table is present, but they are prefixed with `tumour_` and `normal_`.
-The only column that isn't taken from the samples table is
+The only column that isn’t taken from the samples table is
 `pair_status`, which described the relationship between the
 tumour-normal pair. Generally, this can be `matched` if the tumour and
 normal samples come from the same patient; `unmatched` if the two
 samples come from different patients; and `no_normal` if there is no
 normal paired with the tumours.
 
-It's worth noting that the output rule being expanded is
+It’s worth noting that the output rule being expanded is
 `_manta_dispatch` rather than `_manta_output_vcf` and
 `_manta_output_bedpe`. The reason for this is technical, but briefly, it
 is because an input file function in the `_manta_dispatch` rule
@@ -540,9 +517,9 @@ An example rule that follows most of these principles is included below
     > of sync, *e.g.* if you update an upstream output file and forget
     > to update every downstream occurrence of that file.
     >
-    > The `str()` function ensures that the `rules` reference isn\'t
+    > The `str()` function ensures that the `rules` reference isn't
     > considered as an explicit dependency on whatever rule is
-    > specified. Otherwise, users won\'t be able to provide an
+    > specified. Otherwise, users won't be able to provide an
     > alternative rule to generate the input in question.
 
 3.  Reference data should be provided as input files and ideally have
@@ -554,7 +531,7 @@ An example rule that follows most of these principles is included below
     > Having reference data as input files ensures that rules are re-run
     > if the reference data is updated. For more information on the
     > `reference_files` workflow, check out the
-    > `reference-files-workflow`{.interpreted-text role="ref"} section.
+    > `reference-files-workflow` section.
 
 4.  The `output` (and `input`) files should use values in the
     `CFG["dirs"]`, which correspond to the subdirectory names provided
@@ -572,12 +549,11 @@ An example rule that follows most of these principles is included below
     > Adding new wildcards makes it hard to connect different modules
     > together. For example, if module A adds an `ffpe_status` wildcard
     > and module B depends on module A, module B will have to include
-    > `ffpe_status` as a wildcard, even though it's not relevant to
+    > `ffpe_status` as a wildcard, even though it’s not relevant to
     > module B. You can thus see how this would result in the steady
     > accumulation of wildcards. To change the behaviour of a
     > module/rule based on sample metadata, see the
-    > `conditional-module-behaviour-dev`{.interpreted-text role="ref"}
-    > section below.
+    > `conditional-module-behaviour-dev` section below.
 
 6.  For `log` files, use the corresponding subdirectory names in
     `CFG["logs"]`.
@@ -600,7 +576,7 @@ An example rule that follows most of these principles is included below
     > As you can see in the example below, every option under `shell` is
     > associated with a value taken from the rule (*e.g.*
     > `--genomeDir {input.index}`), whereas it completely lacks
-    > "standalone options" (*e.g.* `--runMode alignReads`). This
+    > “standalone options” (*e.g.* `--runMode alignReads`). This
     > guideline is to allow the user to have absolute control over the
     > parameterization of the command-line tool.
 
@@ -627,14 +603,14 @@ An example rule that follows most of these principles is included below
 11. Use the `shell` directive for rules with the `conda` directive. Use
     the `run` directive instead if more complicated logic is required.
 
-    > The `.as_one_line()`{.interpreted-text role="py:func"} function is
-    > meant to be used with the triple-quoted (`"""`) strings for long
-    > commands. The benefits of using this function are: (1) spaces are
-    > automatically added at the end of each line; (2) double-quotes do
-    > not need to be escaped; and (3) cleaner commands that are easier
-    > to organize using indentation. For example, any pipes (`|`) or
-    > double-ampersands (`&&`) can be indented to indicate the
-    > separation between two commands.
+    > The `.as_one_line()` function is meant to be used with the
+    > triple-quoted (`"""`) strings for long commands. The benefits of
+    > using this function are: (1) spaces are automatically added at the
+    > end of each line; (2) double-quotes do not need to be escaped;
+    > and (3) cleaner commands that are easier to organize using
+    > indentation. For example, any pipes (`|`) or double-ampersands
+    > (`&&`) can be indented to indicate the separation between two
+    > commands.
 
 ``` python
 rule _star_run:
@@ -717,22 +693,21 @@ field.
 
 #### Directory Placeholders
 
-Since the module developer won't know where the `lcr-modules` (and
+Since the module developer won’t know where the `lcr-modules` (and
 `lcr-scripts`, if applicable) repository will be located, one of the
-features of the `setup_module()` function in
-`oncopipe`{.interpreted-text role="py:mod"} is to replace the following
-directory placeholders with their actual values. This way, you can
-specify file paths relative to these directories. See the README for the
-list of `directory-placeholders-users`{.interpreted-text role="ref"}.
+features of the `setup_module()` function in `oncopipe` is to replace
+the following directory placeholders with their actual values. This way,
+you can specify file paths relative to these directories. See the README
+for the list of `directory-placeholders-users`.
 
 ### Configuring Header
 
 Each module configuration should fall under the `lcr-modules` and
 `<module_name>` (*e.g.* `star`) keys. The `lcr-modules` top-level
 configuration key is considered reserved for use by modules in this
-project and the `oncopipe`{.interpreted-text role="py:mod"} package.
-This ensures that the module configuration is properly siloed and avoids
-clashes with other configuration set by the user.
+project and the `oncopipe` package. This ensures that the module
+configuration is properly siloed and avoids clashes with other
+configuration set by the user.
 
 ``` yaml
 lcr-modules:
@@ -758,7 +733,7 @@ using the `inputs` configuration section. In general, these are
 > [Input File Functions]() rather than a string.
 
 While conceptually similar to input files, reference files are handled
-differently in `lcr-modules`. They are generally genome build--specific
+differently in `lcr-modules`. They are generally genome build–specific
 rather than sample-specific. Accordingly, they need to be generated
 separately. In the past, this was often done in a time-consuming ad hoc
 way where the commands used to generate the reference files were often
@@ -775,7 +750,7 @@ as the `star_overhang` parameter in the example below.
 
 For more information on the approach taken in `reference_files` and its
 benefits and limitations, check out the section on the
-`reference-files-workflow`{.interpreted-text role="ref"}.
+`reference-files-workflow`.
 
 ``` yaml
 inputs:
@@ -797,12 +772,12 @@ reference_params:
 The `scratch_subdirectories` section provides the user with the ability
 of storing intermediate files in a scratch directory. Essentially, the
 listed subdirectories, which must match the names provided to the
-`subdirectories` argument in `oncopipe.setup_module`{.interpreted-text
-role="py:func"}, will be made into symlinks to corresponding directories
-in a scratch space. This scratch space is also specified by the user,
-generally with the `scratch_directory` key under `_shared`.
+`subdirectories` argument in `oncopipe.setup_module`, will be made into
+symlinks to corresponding directories in a scratch space. This scratch
+space is also specified by the user, generally with the
+`scratch_directory` key under `_shared`.
 
-Note that if you've already run your Snakefile, the subdirectories will
+Note that if you’ve already run your Snakefile, the subdirectories will
 already exist as actual directories and not symlinks. Accordingly, you
 will have to delete them before adding another entry to
 `scratch_subdirectories`. Otherwise, you will run into an error.
@@ -816,7 +791,7 @@ scratch_subdirectories: ["star", "sort_bam"]
 The `options` section specifies the command-line options for each tool
 used in the module (where such options exist). Generally, any
 command-line option not linked to a placeholder (*e.g.* `{input}`,
-`{output}`, `{params}`) should be listed under the tool's corresponding
+`{output}`, `{params}`) should be listed under the tool’s corresponding
 entry in `options`. This provides the user with ultimate control over
 how the tool is run without having to deal with the Snakefile.
 
@@ -825,9 +800,9 @@ the Snakefile, it is useful to include an entry under `options` with an
 empty string in case options appear in future versions of the tool. For
 example, if the user wants to use a command-line option available in a
 later version of a tool, they can update the conda environment (see
-`configuring-conda-environments`{.interpreted-text role="ref"}) and
-replace the empty string under `options` with the new option, thus
-avoiding any editing of the underlying Snakefile.
+`configuring-conda-environments`) and replace the empty string under
+`options` with the new option, thus avoiding any editing of the
+underlying Snakefile.
 
 In the example below, you can see that any command-line options
 associated with a snakemake parameter (*e.g.* `--sjdbOverhang`,
@@ -854,12 +829,12 @@ options:
 You will also notice the various `utils_bam_*` fields. These correspond
 to rules in the `utils` module. For example, the following `utils` rule
 can index a BAM file, and you can see how it has an `opts` parameter
-that looks up the `utils_bam_index` field under `options`. If it
-doesn\'t find a value, it defaults to `"-b"`. In this case, the module
-developer exposed these fields to the user by including them in the
-`star` default configuration. In this case, the same default values as
-in the `utils` module were used, but that might not always be the case
-depending on the module.
+that looks up the `utils_bam_index` field under `options`. If it doesn't
+find a value, it defaults to `"-b"`. In this case, the module developer
+exposed these fields to the user by including them in the `star` default
+configuration. In this case, the same default values as in the `utils`
+module were used, but that might not always be the case depending on the
+module.
 
 ``` yaml
 # _utils_bam_index: Index a BAM file
@@ -888,7 +863,7 @@ automatically installed, which facilitates reproducibility. Each module
 will specify a set of default versions of each tool. The user can update
 this conda environments (*e.g.* to use a more recent version), but this
 might break the module if there are backwards-incompatible changes to
-the tool's command-line interface.
+the tool’s command-line interface.
 
 Each conda environment should ideally be tool-specific because that
 promotes re-use of environments between modules. Otherwise, commonly
@@ -898,16 +873,14 @@ the tool versions in the file names. This can only be achieved if each
 module rule is indeed only using one tool, which should be the case.
 
 Note that Snakemake expects the paths to be relative to the Snakefile.
-This is automatically handled by the
-`oncopipe.setup_module`{.interpreted-text role="py:func"} function, so
-the paths provided under `conda_envs` in the module configuration are
+This is automatically handled by the `oncopipe.setup_module` function,
+so the paths provided under `conda_envs` in the module configuration are
 expected to be relative to the working directory (usually where you run
 the `snakemake` command). In the example below, you can see the
 `{MODSDIR}` directory placeholder being used such that the paths are
 portably regardless of where the user stores the `lcr-modules`
 repository (as long as `repository` is specified under `_shared`). For
-more information, check out
-`directory-placeholders-dev`{.interpreted-text role="ref"}.
+more information, check out `directory-placeholders-dev`.
 
 ``` yaml
 conda_envs:
@@ -934,7 +907,7 @@ environment for the STAR aligner.
 
 2.  Optionally, activate this conda environment before testing any STAR
     commands. This testing can occur in bash scripts or in a snakefile
-    as long as the rule(s) don\'t activate their own conda environment,
+    as long as the rule(s) don't activate their own conda environment,
     thus relying on the global shell environment.
 
     ``` bash
@@ -967,7 +940,7 @@ environment for the STAR aligner.
     conda env export -n test-<star> --no-builds > envs/<star>/<star>-<2.7.3a>.yaml
     ```
 
-6.  Symlink this new conda environment YAML file into your module\'s
+6.  Symlink this new conda environment YAML file into your module's
     `envs/` directory. The symlinks prevent the repository from becoming
     bloated with duplicate files. This approach also promotes the re-use
     of conda environments across modules.
@@ -986,16 +959,16 @@ settings should strike a balance between the time spent waiting in the
 queue (with higher resource values) and the time spent running (with
 lower resource values).
 
--   **\`\`threads\`\`:** The number of logical cores to allocate. This
-    number is typically passed to a command-line argument such as
-    `--threads` or `--cores`. Make sure to check the tool's actual CPU
-    usage. If it's consistently lower or higher than the specified
-    amount, consider adjusting the value.
--   **\`\`mem_mb\`\`:** The amount of memory to allocate in megabytes
-    (MB). This number is usually best determined empirically based on
-    actual tool runs. This can be done in a number of ways, including
-    monitoring `top`/`htop` or inspecting "Maximum resident set size"
-    when the command is prepended with `/usr/bin/time -v`.
+- **\`\`threads\`\`:** The number of logical cores to allocate. This
+  number is typically passed to a command-line argument such as
+  `--threads` or `--cores`. Make sure to check the tool’s actual CPU
+  usage. If it’s consistently lower or higher than the specified amount,
+  consider adjusting the value.
+- **\`\`mem_mb\`\`:** The amount of memory to allocate in megabytes
+  (MB). This number is usually best determined empirically based on
+  actual tool runs. This can be done in a number of ways, including
+  monitoring `top`/`htop` or inspecting “Maximum resident set size” when
+  the command is prepended with `/usr/bin/time -v`.
 
 ``` yaml
 threads:
@@ -1050,8 +1023,8 @@ for you to use when creating the new module.
 The `pairing_config` section is where the module is configured to run
 for each sequencing data type (`seq_type`). Two examples are included
 below to illustrate how the `pairing_config` is used. Check out the
-`pairing-configuration-options`{.interpreted-text role="ref"} section
-for more details on each field (*e.g.* `run_paired_tumours`).
+`pairing-configuration-options` section for more details on each field
+(*e.g.* `run_paired_tumours`).
 
 In this first example, we continue with the `star` module. Here, the
 pairing configuration only lists `mrna` (*i.e.* RNA-seq data) as a
@@ -1101,33 +1074,33 @@ pairing_config:
 
 #### Pairing Configuration Options
 
-Here\'s a brief description of each of the options that go into a
-`pairing_config`. Here, the term \"unpaired tumour\" refers to tumours
+Here's a brief description of each of the options that go into a
+`pairing_config`. Here, the term "unpaired tumour" refers to tumours
 that lack a matched normal sample with the same `seq_type`.
 
--   `run_paired_tumours`: Possible values are `True` or `False`. This
-    option determines whether to run paired tumours. Setting this to
-    `False` is useful for naturally unpaired or tumour-only analyses
-    (*e.g.* for RNA-seq), which is normally done while setting
-    `run_paired_tumours_as_unpaired` to True in case there are any
-    paired tumours.
--   `run_unpaired_tumours_with`: Possible values are `None`,
-    `"unmatched_normal"`, or `"no_normal"`. This option determines what
-    to pair with unpaired tumours. Specifying `None` means that unpaired
-    tumours will be skipped for the given module. This option cannot be
-    set to `None` if `run_paired_tumours_as_unpaired` is `True`.
-    Specifying `"unmatched_normal"` means that unpaired tumours will be
-    run by being paired with the unmatched normal sample given by
-    `unmatched_normal_id` (see below). Specifying `"no_normal"` means
-    that unpaired tumours will be run without a normal sample. Note that
-    modules need to be specifically configured to be run in paired
-    and/or unpaired mode, since the commands of the underlying tools
-    probably need to be tailored accordingly.
--   `run_paired_tumours_as_unpaired`: Possible values are `True` or
-    `False`. This option determines whether paired tumours should be run
-    as unpaired (*i.e.* separate from their matched normal sample). This
-    is useful for benchmarking purposes or preventing unwanted paired
-    analyses (*e.g.* in RNA-seq analyses intended to be tumour-only).
+- `run_paired_tumours`: Possible values are `True` or `False`. This
+  option determines whether to run paired tumours. Setting this to
+  `False` is useful for naturally unpaired or tumour-only analyses
+  (*e.g.* for RNA-seq), which is normally done while setting
+  `run_paired_tumours_as_unpaired` to True in case there are any paired
+  tumours.
+- `run_unpaired_tumours_with`: Possible values are `None`,
+  `"unmatched_normal"`, or `"no_normal"`. This option determines what to
+  pair with unpaired tumours. Specifying `None` means that unpaired
+  tumours will be skipped for the given module. This option cannot be
+  set to `None` if `run_paired_tumours_as_unpaired` is `True`.
+  Specifying `"unmatched_normal"` means that unpaired tumours will be
+  run by being paired with the unmatched normal sample given by
+  `unmatched_normal_id` (see below). Specifying `"no_normal"` means that
+  unpaired tumours will be run without a normal sample. Note that
+  modules need to be specifically configured to be run in paired and/or
+  unpaired mode, since the commands of the underlying tools probably
+  need to be tailored accordingly.
+- `run_paired_tumours_as_unpaired`: Possible values are `True` or
+  `False`. This option determines whether paired tumours should be run
+  as unpaired (*i.e.* separate from their matched normal sample). This
+  is useful for benchmarking purposes or preventing unwanted paired
+  analyses (*e.g.* in RNA-seq analyses intended to be tumour-only).
 
 ## Module Accessory Files and Scripts
 
@@ -1147,8 +1120,7 @@ placeholder you can use in your default configuration file.
 You can look at how the `augment_manta_vcf.py` script from lcr-scripts
 is used in the `manta` module version 2.0.
 
-Increasing the Module Version Number
-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\--
+Increasing the Module Version Number ----------------------------------
 
 The module always starts from the `1.0` version. Incrementally with bug
 fixes and new features the minor version goes up by 1. It is recommended
@@ -1207,10 +1179,9 @@ CFG = op.setup_module(
 Every module requires the samples table, which contains metadata on the
 samples being analyzed. The minimum set of columns expected by
 `lcr-modules` are the `sample_id`, `patient_id`, `seq_type`, and
-`tissue_status` columns (see `required-columns`{.interpreted-text
-role="ref"} for more info). These requirements are spelled out using
-schemas in YAML format. The base requirements can be found in
-`schemas/base/base-1.0.yaml`.
+`tissue_status` columns (see `required-columns` for more info). These
+requirements are spelled out using schemas in YAML format. The base
+requirements can be found in `schemas/base/base-1.0.yaml`.
 
 Some modules will need additional metadata (*e.g.* the strandedness of
 RNA-seq libraries). These extra requirements should also be described in
@@ -1227,13 +1198,13 @@ schema file should look like the base schema, *i.e.*
 `schemas/base/base-1.0.yaml`.
 
 **Important:** Read the section below on
-`conditional-module-behaviour-dev`{.interpreted-text role="ref"} for an
-explanation on why you should avoid adding new wildcards beyond the
-standard ones described in `other-rules`{.interpreted-text role="ref"}.
+`conditional-module-behaviour-dev` for an explanation on why you should
+avoid adding new wildcards beyond the standard ones described in
+`other-rules`.
 
 ## Conditional Module Behaviour
 
-One size doesn't always fit all, so modules sometimes have to tailor
+One size doesn’t always fit all, so modules sometimes have to tailor
 their behaviour based on sample attributes. Snakemake offers more than
 one avenue to implement these conditional behaviours. The simplest
 approach is to create parallel rules, which will handle samples
@@ -1244,60 +1215,56 @@ First, the resulting parallel rules are mostly identical except for a
 few, often minor differences (*e.g.* a single command-line argument).
 This redundancy violates the [DRY Principle](), making the module harder
 to maintain and more vulnerable to bugs. This pitfall can be avoided by
-merging the two rules and using the
-`switch-on-wildcard-value`{.interpreted-text role="ref"} function from
-`oncopipe`{.interpreted-text role="py:mod"} described below.
+merging the two rules and using the `switch-on-wildcard-value` function
+from `oncopipe` described below.
 
 Second, it requires the module developer to encode the sample attributes
 in the file names. While this is not a severe limitation on its own, it
 complicates the task of connecting modules together because the file
 names in downstream modules will need to include every wildcard from
 upstream modules. This would not only lead to unsustainably long file
-names, but the file names of a module shouldn't depend on which modules
+names, but the file names of a module shouldn’t depend on which modules
 are upstream to ensure modularity. The accumulation of module-specific
-wildcards can be avoided using the
-`switch-on-sample-metadata`{.interpreted-text role="ref"} function from
-`oncopipe`{.interpreted-text role="py:mod"} described below.
+wildcards can be avoided using the `switch-on-sample-metadata` function
+from `oncopipe` described below.
 
-> To give a specific example, let's say the `salmon` module requires the
+> To give a specific example, let’s say the `salmon` module requires the
 > strandedness of the RNA-seq samples, so this information is encoded in
 > the file name, *e.g.* `{sample_id}.{strandedness}.quant`. Once we have
 > quantified gene expression in all RNA-seq samples, we wish to perform
 > cohort-wide correction for library size. Unfortunately, we need to
 > pull the information about strandedness from the sample metadata in
-> order to find the `salmon` output files because it's part of the file
-> names, even though that information isn't relevant to our library size
+> order to find the `salmon` output files because it’s part of the file
+> names, even though that information isn’t relevant to our library size
 > correction module.
 
-**Important:** The `oncopipe.switch_on_wildcard`{.interpreted-text
-role="py:func"} and `oncopipe.switch_on_column`{.interpreted-text
-role="py:func"} functions do not currently support
-`directory-placeholders-dev`{.interpreted-text role="ref"}. This
+**Important:** The `oncopipe.switch_on_wildcard` and
+`oncopipe.switch_on_column` functions do not currently support
+`directory-placeholders-dev`. This
 [issue](https://github.com/LCR-BCCRC/lcr-modules/issues/27) will track
 the implementation.
 
 ### Switch on Wildcard Value
 
-You can use the `oncopipe.switch_on_wildcard`{.interpreted-text
-role="py:func"} function to dynamically set the value of an input file
-or parameter for a snakemake rule based on the value of a wildcard. The
-first argument (`wildcard`) is the name of the wildcard, and the second
-argument (`options`) is a dictionary mapping possible values for the
-wildcard to the corresponding values that should be returned.
+You can use the `oncopipe.switch_on_wildcard` function to dynamically
+set the value of an input file or parameter for a snakemake rule based
+on the value of a wildcard. The first argument (`wildcard`) is the name
+of the wildcard, and the second argument (`options`) is a dictionary
+mapping possible values for the wildcard to the corresponding values
+that should be returned.
 
 This dictionary can make use of special keys. The most important one to
 note is the `"_default"` special key, whose associated value is selected
-if the wildcard value isn't among the other keys. You should check out
-`oncopipe.switch_on_wildcard`{.interpreted-text role="py:func"} to find
-out about the other special keys. (`faq-underscore`{.interpreted-text
-role="ref"})
+if the wildcard value isn’t among the other keys. You should check out
+`oncopipe.switch_on_wildcard` to find out about the other special keys.
+(`faq-underscore`)
 
-By default, the `oncopipe.switch_on_wildcard`{.interpreted-text
-role="py:func"} will replace any placeholders (using the same format as
-the `shell` directive; *e.g.* `{wildcards.seq_type}`) with the actual
-values. This beheviour can be tweaked with the `format` (default =
-`True`) and `strict` (default = `False`) optional arguments. See the
-function docstring for more information on these optional arguments.
+By default, the `oncopipe.switch_on_wildcard` will replace any
+placeholders (using the same format as the `shell` directive; *e.g.*
+`{wildcards.seq_type}`) with the actual values. This beheviour can be
+tweaked with the `format` (default = `True`) and `strict` (default =
+`False`) optional arguments. See the function docstring for more
+information on these optional arguments.
 
 An example taken from the `manta` module is included below (only
 relevant parts are shown). Here, the `_manta_configure` rule needs to
@@ -1333,10 +1300,9 @@ lcr-modules:
 `CFG["switches"]["manta_config"]` contains the dictionary representation
 of the `manta_config` section from the YAML file shown above. You can
 see how the `"_default"` special key is being used here (see
-`switch-on-wildcard-value`{.interpreted-text role="ref"} for more info)
-as well as the `{MODSDIR}` placeholder for the module subdirectory (see
-`directory-placeholders-dev`{.interpreted-text role="ref"} for more
-info).
+`switch-on-wildcard-value` for more info) as well as the `{MODSDIR}`
+placeholder for the module subdirectory (see
+`directory-placeholders-dev` for more info).
 
 ``` python
 # This is the dictionary stored in `CFG["switches"]["manta_config"]`
@@ -1349,26 +1315,25 @@ info).
 
 ### Switch on Sample Metadata
 
-As I mentioned in `conditional-module-behaviour-dev`{.interpreted-text
-role="ref"}, adding wildcards for conditional behaviour in a Snakefile
-is unsustainable and goes against the core principle of modularity. One
-workaround is to query the metadata for each sample (or each
-tumour-normal pair) and to update the tool command accordingly. The
-approach is similar to a `switch-on-wildcard-value`{.interpreted-text
-role="ref"}, but with a few notable differences.
+As I mentioned in `conditional-module-behaviour-dev`, adding wildcards
+for conditional behaviour in a Snakefile is unsustainable and goes
+against the core principle of modularity. One workaround is to query the
+metadata for each sample (or each tumour-normal pair) and to update the
+tool command accordingly. The approach is similar to a
+`switch-on-wildcard-value`, but with a few notable differences.
 
-The function to use is `oncopipe.switch_on_column(`{.interpreted-text
-role="py:func"} where the first argument (`column`) is the column name,
-the second argument (`samples`) is the samples data frame (typically
-`CFG["samples"]`), and the third argument (`options`) is a dictionary
-mapping possible values in the column to the corresponding values that
-should be returned. This dictionary follows the same structure as the
-`switch-on-wildcard-value`{.interpreted-text role="ref"}. An additional
-albeit optional argument is called `match_on`, which needs to be set to
-either `"tumour"` (default) or `"normal"` to determine whether the
-function uses the `wildcards.tumour_id` or `wildcards.normal_id` to look
-up a sample ID. The function will automatically use `wildcards.seq_type`
-to also filter on sequencing data type.
+The function to use is `oncopipe.switch_on_column(` where the first
+argument (`column`) is the column name, the second argument (`samples`)
+is the samples data frame (typically `CFG["samples"]`), and the third
+argument (`options`) is a dictionary mapping possible values in the
+column to the corresponding values that should be returned. This
+dictionary follows the same structure as the `switch-on-wildcard-value`.
+An additional albeit optional argument is called `match_on`, which needs
+to be set to either `"tumour"` (default) or `"normal"` to determine
+whether the function uses the `wildcards.tumour_id` or
+`wildcards.normal_id` to look up a sample ID. The function will
+automatically use `wildcards.seq_type` to also filter on sequencing data
+type.
 
 > At the moment, this function only works for tumour-based modules
 > (*e.g.* paired variant calling). It should soon be generalized to also
@@ -1376,15 +1341,14 @@ to also filter on sequencing data type.
 > tracked [here](https://github.com/LCR-BCCRC/lcr-modules/issues/35).
 
 The code block below shows how we could achieve the same outcome using
-`oncopipe.switch_on_column`{.interpreted-text role="py:func"} for the
-example given in `switch-on-wildcard-value`{.interpreted-text
-role="ref"}. The only difference other than the function name is the
-addition of the `samples` argument before providing the same `options`
-dictionary. By default, the function will use `wildcards.tumour_id` (and
-`wildcards.seq_type`) to look up the sample in `CFG["samples"]`. In
-practice, you would simply use
-`oncopipe.switch_on_wildcard`{.interpreted-text role="py:func"} since
-`seq_type` is available as a wildcard.
+`oncopipe.switch_on_column` for the example given in
+`switch-on-wildcard-value`. The only difference other than the function
+name is the addition of the `samples` argument before providing the same
+`options` dictionary. By default, the function will use
+`wildcards.tumour_id` (and `wildcards.seq_type`) to look up the sample
+in `CFG["samples"]`. In practice, you would simply use
+`oncopipe.switch_on_wildcard` since `seq_type` is available as a
+wildcard.
 
 ``` python
 rule _manta_configure:
