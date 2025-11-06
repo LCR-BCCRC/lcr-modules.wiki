@@ -1,4 +1,4 @@
-# Getting Started {#getting-started-dev}
+# Getting Started
 
 **Important:** Be sure to update any values in angle brackets (`<...>`).
 If you are new to Git, we recommend reading through this excellent [Git
@@ -216,7 +216,7 @@ When you create a new module using the
 `getting-started-user`{.interpreted-text role="ref"} instructions, you
 obtain the following files:
 
-``` 
+```
 modules/<module_name>
 ├── 1.0
 │   ├── <module_name>.smk
@@ -474,7 +474,7 @@ rule _star_all:
   ------------- ------------------ ------------------ ----------------- ----------------- ------------------- ------------------- ---------------------- ---------------------- --------------------- ---------------------
   matched       TCRBOA7-T-WEX      TCRBOA7-N-WEX      capture           capture           TCRBOA7             TCRBOA7             tumour                 normal                 grch37                grch37
 
-  no_normal     TCRBOA7-T-RNA                         mrna                                TCRBOA7                                 tumour                                        grch37                
+  no_normal     TCRBOA7-T-RNA                         mrna                                TCRBOA7                                 tumour                                        grch37
   -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 In this second example, taken from the `manta` module, we can see how
@@ -715,7 +715,7 @@ string `__UPDATE__` is detected anywhere in the module configuration, an
 error will inform the user that they need to update a configuration
 field.
 
-#### Directory Placeholders {#directory-placeholders-dev}
+#### Directory Placeholders
 
 Since the module developer won't know where the `lcr-modules` (and
 `lcr-scripts`, if applicable) repository will be located, one of the
@@ -1231,7 +1231,7 @@ schema file should look like the base schema, *i.e.*
 explanation on why you should avoid adding new wildcards beyond the
 standard ones described in `other-rules`{.interpreted-text role="ref"}.
 
-## Conditional Module Behaviour {#conditional-module-behaviour-dev}
+## Conditional Module Behaviour
 
 One size doesn't always fit all, so modules sometimes have to tailor
 their behaviour based on sample attributes. Snakemake offers more than
