@@ -1,179 +1,119 @@
 # Getting Started
 
-**Important:** Be sure to update any values in angle brackets (`<...>`).
-File paths can either be absolute or relative to the working directory
-(usually where you run your `snakemake` command).
+**Important:** Be sure to update any values in angle brackets (`<...>`). File paths can either be absolute or relative to the working directory (usually where you run your `snakemake` command).
 
-1.  Install `conda` (Python version 3.6 or later) with [Miniconda]() or
-    [Anaconda](). Ideally, create a project-specific conda environment.
-    You can install Git using conda if need be.
+1.  Clone the [lcr-modules repository](https://github.com/LCR-BCCRC/lcr-modules) and the [lcr-scripts repository](https://github.com/LCR-BCCRC/lcr-scripts).
 
-    ``` bash
-    # Optional: Create a project-specific conda environment
-    # conda create -n <project_name> "python>=3.6"
-    # conda activate <project_name>
+``` bash
+git clone https://github.com/LCR-BCCRC/lcr-modules.git
+git clone https://github.com/LCR-BCCRC/lcr-scripts.git
+```
 
-    conda install git
-    ```
 
-2.  Clone the [lcr-modules repository]() and the [lcr-scripts
-    repository]().
+2.  Install `conda` (Python version 3.6 or later) with [Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main) or [Anaconda](https://www.anaconda.com/). Create a project-specific conda environment using the `.yaml` file provided with the repository.
 
-    ``` bash
-    git clone https://github.com/LCR-BCCRC/lcr-modules.git
-    git clone https://github.com/LCR-BCCRC/lcr-scripts.git
-    ```
+``` bash
+conda deactivate
+cd lcr-modules/
+conda env create -f demo/env.yaml
+conda activate opv12
+```
 
-3.  Install the custom `oncopipe` python package included in the
-    [lcr-modules repository](), which will also install dependencies
-    such as `snakemake` and `pandas`.
+3.  Test your environment with any of the [Demo Snakefiles](https://github.com/LCR-BCCRC/lcr-modules/tree/master/demo) using the following `snakemake` command. If you want to actually run the test, check out `running-the-demo-project`.
 
-    ``` bash
-    cd lcr-modules/
-    pip install -e oncopipe/
-    ```
+``` bash
+cd demo
+./dry-run.sh capture_Snakefile.smk # dry run the capture workflow
+./dry-run.sh mrna_Snakefile.smk # dry run the mrna workflow
+```
 
-4.  Test your environment with the [Demo Snakefile]() using the
-    following `snakemake` command. If you want to actually run the test,
-    check out `running-the-demo-project`.
+4.  Create a `sample-table` as a tab-delimited file with these `required-columns`. The following sample table is an example taken from the [Demo Project](https://github.com/LCR-BCCRC/lcr-modules/blob/master/demo/data/samples.tsv) (`demo/data/samples.tsv`).
 
-    ``` bash
-    cd demo
-    nice snakemake --dry-run --use-conda all
-    ```
+| sample_id | seq_type | patient_id | tissue_status | genome_build | strand | read_length | capture_space |
+|----|----|----|----|----|----|----|----|
+| TCRBOA7-N-WEX | capture | TCRBOA7 | normal | grch37 | positive | 100 | none |
+| TCRBOA7-T-WEX | capture | TCRBOA7 | tumour | grch37 | positive | 100 | none |
+| TCRBOA7-T-RNA | mrna | TCRBOA7 | tumour | grch37 | positive | 100 | none |
+| TCRBOA7-N-WGS | genome | TCRBOA7 | normal | grch37 | positive | 100 | none |
+| TCRBOA7-T-WGS | genome | TCRBOA7 | tumour | grch37 | positive | 100 | none |
 
-5.  Create a `sample-table` as a tab-delimited file with these
-    `required-columns`. The following sample table is an example taken
-    from the [Demo Project]() (`demo/data/samples.tsv`).
+5.  Add the `lcr-modules-configuration` to your project configuration YAML file (*e.g.* `config.yaml`). If you have unpaired tumour samples, you will need to add a `unmatched_normal_ids` section. Check out `handling-unpaired-tumours` section for more information and `within-the-configuration-file` for an example of how this is done.
 
-    | sample_id | seq_type | patient_id | tissue_status | genome_build | strand | read_length | capture_space |
-    |----|----|----|----|----|----|----|----|
-    | TCRBOA7-N-WEX | capture | TCRBOA7 | normal | grch37 | positive | 100 | none |
-    | TCRBOA7-T-WEX | capture | TCRBOA7 | tumour | grch37 | positive | 100 | none |
-    | TCRBOA7-T-RNA | mrna | TCRBOA7 | tumour | grch37 | positive | 100 | none |
-    | TCRBOA7-N-WGS | genome | TCRBOA7 | normal | grch37 | positive | 100 | none |
-    | TCRBOA7-T-WGS | genome | TCRBOA7 | tumour | grch37 | positive | 100 | none |
+``` yaml
+# Update `scratch_directory` if you have a space to store large intermediate files
+lcr-modules:
+    _shared:
+        lcr-modules: "<path/to/lcr-modules>"
+        lcr-scripts: "<path/to/lcr-scripts>"
+        root_output_dir: "results/"
+        scratch_directory: null
+```
 
-6.  Add the `lcr-modules-configuration` to your project configuration
-    YAML file (*e.g.* `config.yaml`). If you have unpaired tumour
-    samples, you will need to add a `unmatched_normal_ids` section.
-    Check out `handling-unpaired-tumours` section for more information
-    and `within-the-configuration-file` for an example of how this is
-    done.
+6.  Load the `sample-table`, `specify-the-input-samples`, and add the `reference-files-workflow` by including the following lines in your project snakefile anywhere before the module snakefiles (see next step).
 
-    ``` yaml
-    # Update `scratch_directory` if you have a space to store large intermediate files
-    lcr-modules:
-       _shared:
-          lcr-modules: "<path/to/lcr-modules>"
-          lcr-scripts: "<path/to/lcr-scripts>"
-          root_output_dir: "results/"
-          scratch_directory: null
-    ```
+``` python
+import oncopipe as op
 
-7.  Load the `sample-table`, `specify-the-input-samples`, and add the
-    `reference-files-workflow` by including the following lines in your
-    project snakefile anywhere before the module snakefiles (see next
-    step).
+SAMPLES = op.load_samples("<path/to/samples.tsv>")
 
-    ``` python
-    import oncopipe as op
+subworkflow reference_files:
+    workdir:
+        "</path/to/reference_directory/>"
+    snakefile:
+        "<path/to/lcr-modules/workflows/reference_files/2.5/reference_files.smk>"
+    configfile:
+        "<path/to/lcr-modules/workflows/reference_files/2.5/config/default.yaml>"
+```
 
-    SAMPLES = op.load_samples("<path/to/samples.tsv>")
+7.  Include and configure the modules you want to run by adding the following lines to your project snakefile.
 
-    subworkflow reference_files:
-       workdir:
-          "</path/to/reference_directory/>"
-       snakefile:
-          "<path/to/lcr-modules/workflows/reference_files/2.5/reference_files.smk>"
-       configfile:
-          "<path/to/lcr-modules/workflows/reference_files/2.5/config/default.yaml>"
-    ```
+**Important**
 
-    > [!NOTE]
-    > **BCGSC Users**
-    >
-    > You can set the `reference_files` working directory (`workdir`) to
-    > the following file path in order to benefit from pregenerated
-    > reference files:
-    >
-    > ``` 
-    > /projects/bgrande/reference_files
-    > ```
+- Any fields that need to be updated by the user will contain `__UPDATE__` in the default `module-configuration`. You will run into errors if you fail to update these fields.
+- We recommend following the order shown below: (1) load the default module configuration files; (2) load the project-specific configuration file; and (3) include the module snakefiles.
+- The following example assumes that these values are updated in the project-specific configuration file. For more information, check out `updating-configuration-values`.
 
-8.  Include and configure the modules you want to run by adding the
-    following lines to your project snakefile.
+``` python
+# Load the default configuration file for each module
+configfile: "<path/to/lcr-modules/modules/manta/2.0/config/default.yaml>"
+configfile: "<path/to/lcr-modules/modules/star/1.0/config/default.yaml>"
+# ...
 
-    **Important**
+# Load your project-specific configuration and set the default sample list
+configfile: "<config.yaml>"
+config["lcr-modules"]["_shared"]["samples"] = SAMPLES
 
-    - Any fields that need to be updated by the user will contain
-      `__UPDATE__` in the default `module-configuration`. You will run
-      into errors if you fail to update these fields.
-    - We recommend following the order shown below: (1) load the default
-      module configuration files; (2) load the project-specific
-      configuration file; and (3) include the module snakefiles.
-    - The following example assumes that these values are updated in the
-      project-specific configuration file. For more information, check
-      out `updating-configuration-values`.
+# Include the snakefile for each module
+include: "<path/to/lcr-modules/modules/manta/2.0/manta.smk>"
+include: "<path/to/lcr-modules/modules/star/1.0/star.smk>"
+# ...
+```
 
-    ``` python
-    # Load the default configuration file for each module
-    configfile: "<path/to/lcr-modules/modules/manta/2.0/config/default.yaml>"
-    configfile: "<path/to/lcr-modules/modules/star/1.0/config/default.yaml>"
-    # ...
+8.  Launch snakemake by specifying the module target rule(s). See `snakemake-commands` for suggestions on how to run snakemake.
 
-    # Load your project-specific configuration and set the default sample list
-    configfile: "<config.yaml>"
-    config["lcr-modules"]["_shared"]["samples"] = SAMPLES
+``` bash
+nice snakemake --dry-run --use-conda --cores <cores> _<star>_all _<manta>_all
+```
 
-    # Include the snakefile for each module
-    include: "<path/to/lcr-modules/modules/manta/2.0/manta.smk>"
-    include: "<path/to/lcr-modules/modules/star/1.0/star.smk>"
-    # ...
-    ```
+Alternatively, use the convenient wrappers available with the demo setup. For example:
 
-9.  Launch snakemake by specifying the module target rule(s). See
-    `snakemake-commands` for suggestions on how to run snakemake.
+``` bash
+./dry-run.sh genome_Snakefile.smk
+```
 
-    ``` bash
-    nice snakemake --dry-run --use-conda --cores <cores> _<star>_all _<manta>_all
-    ```
-
-    Alternatively, use the convenient wrappers available with the demo
-    setup. For example:
-
-    ``` bash
-    ./dry-run.sh genome_Snakefile.smk
-    ```
-
-10. If you feel comfortable with the above steps, consider reading
-    through the `advanced-usage`. For example, you can use
-    `conditional-module-behaviour-user` to set different input file
-    paths for different sequencing data types (*e.g.* `genome` and
-    `mrna`).
+9. If you feel comfortable with the above steps, consider reading through the `advanced-usage`. For example, you can use `conditional-module-behaviour-user` to set different input file paths for different sequencing data types (*e.g.* `genome` and `mrna`).
 
 # Running the Demo Project
 
-Before running the [Demo Project](), you will need to download the [Test
-Data](), which is composed of exome and RNA sequencing data for a
-follicular lymphoma case. Specifically, the tumour sample has both exome
-and RNA data, whereas the normal sample only has exome data. We
-acknowledge the Texas Cancer Research Biobank, Baylor College of
-Medicine Human Genome Sequencing Center, and the study participants for
-graciously providing these open-access data. These data are described in
-more detail in the following paper. **Important:** Before downloading
-the data, you must first read and agree to the terms laid out in the
-[Test Data README](), which is a requirement for redistributing the
-data.
+Before running the [Demo Project](https://github.com/LCR-BCCRC/lcr-modules/tree/master/demo), you will need to download the [Test Data](), which is composed of whole genome, exome, and RNA sequencing data for a follicular lymphoma case. We acknowledge the Texas Cancer Research Biobank, Baylor College of Medicine Human Genome Sequencing Center, and the study participants for graciously providing these open-access data. These data are described in more detail in the following paper.
 
 > Becnel, L. B. et al. An open access pilot freely sharing cancer
 > genomic data from participants in Texas. Sci. Data 3:160010 doi:
 > 10.1038/sdata.2016.10 (2016).
 
-You can download the test data and verify the checksums using the
-following commands. Note that this will overwrite the empty placeholder
-files. If you don't have enough space where you cloned the repository,
-you can download the test data elsewhere and create symbolic links.
+**Important:** Before downloading the data, you must first read and agree to the terms laid out in the [Test Data README](https://github.com/LCR-BCCRC/lcr-modules/blob/master/demo/data/README.txt), which is a requirement for redistributing the data.
+
+You can download the test data and verify the checksums using the following commands. Note that this will overwrite the empty placeholder files. If you don't have enough space where you cloned the repository, you can download the test data elsewhere and create symbolic links.
 
 ``` bash
 cd demo/data/
@@ -181,122 +121,54 @@ wget --recursive --no-parent --no-host-directories --cut-dirs=3 --execute robots
 md5sum --check checksums.txt
 ```
 
-> [!NOTE]
-> **BCGSC Users**
->
-> You can replace the empty placeholder files with symbolic links to the
-> local copies of the test data using the following command:
->
-> ``` bash
-> ln -sf /projects/bgrande/lcr-modules/test_data/*.{bam,bai,fastq.gz} ./demo/data/
-> ```
-
-At that point, you can technically run the [Demo Snakefile]() by
-omitting the `--dry-run` option from the command in the
-`getting-started-user` instructions, but you might want to update the
-value set in `demo/config.yaml` under `scratch_directory` to an space
-where you can readily store large intermediate files (*e.g.* a directory
-without snapshots or backups). For more information check out the
-`common-shared-configuration-fields` section.
+At that point, you can technically run any of the [Demo Snakefiles](https://github.com/LCR-BCCRC/lcr-modules/tree/master/demo), but you might want to update the value set in `demo/config.yaml` under `scratch_directory` to a space where you can readily store large intermediate files (*e.g.* a directory without snapshots or backups). For more information check out the `common-shared-configuration-fields` section.
 
 > [!NOTE]
-> We recommend using the provided recipe for the conda environment as it
+> We recommend using the [provided recipe for the conda environment](https://github.com/LCR-BCCRC/lcr-modules/blob/master/demo/env.yaml) as it
 > will ensure all necessary dependencies and are installed with the
 > correct versions. To do this, run the commands below:
 >
 > ``` bash
+> conda deactivate
 > cd lcr-modules/
 > conda env create -f demo/env.yaml
-> pip install -e oncopipe/
+> conda activate opv12
 > ```
 
-If you are interested in learning how you can conditionally use the STAR
-BAM files for RNA-seq samples while using the BAM files in `data/` for
-other samples, check out the `conditional-module-behaviour-user`
-section.
-
-For your convenience and illustration purposes, the demo contains
-separate snakefiles for each supporting seq type. Each snakefile
-illustrates how to load the sample table and also how to use available
-functionality to subset the sample table to the supported seq type. Each
-snakefile includes the most relevant modules for that specific seq type
-and illustrates the essence of a "project snakefile", where the output
-of the module can be passed as input to the module of the next level.
-More individual snakefiles can be included to the project snakefile
-following the same logic as the demonstrated modules. In addition,
-convenient wrappers `dry-run.sh`, `run.sh`, and `snakemake.slurm.sh` are
-available to use with dry run, local run, and slurm schedulers
-respectively.
+For your convenience and illustration purposes, the demo contains separate snakefiles for each supporting seq type. Each snakefile illustrates how to load the sample table and also how to use available functionality to subset the sample table to the supported seq type. Each snakefile includes the most relevant modules for that specific seq type and illustrates the essence of a "project snakefile", where the output of the module can be passed as input to the module of the next level.
+More individual snakefiles can be included to the project snakefile following the same logic as the demonstrated modules.
+In addition, convenient wrappers `dry-run.sh`, `run.sh`, and `snakemake.slurm.sh` are available to use with dry run, local run, and slurm schedulers respectively.
 
 # Reference Files Workflow
 
-The `reference_files` workflow serves many purposes. In general, it
-simplifies the deployment of lcr-modules for any reference genome on any
-computer system. This approach ensures that the steps required to
-generate any reference file are tracked in a snakefile, ensuring their
-reproducibility. This is achieved by:
+The `reference_files` workflow serves many purposes. In general, it simplifies the deployment of lcr-modules for any reference genome. This approach ensures that the steps required to generate any reference file are tracked in a snakefile, ensuring their reproducibility. This is achieved by:
 
-1.  Downloading the genome FASTA files and any additional reference
-    files (*e.g.* Gencode transcript annotations).
-2.  Converting the additional files to match the same chromosome system
-    as the genome builds (*e.g.* UCSC vs NCBI vs Ensembl)
-3.  Generate the required reference files from what was downloaded using
-    snakemake rules.
+1.  Downloading the genome FASTA files and any additional reference files (*e.g.* Gencode transcript annotations).
+2.  Converting the additional files to match the same chromosome system as the genome builds (*e.g.* UCSC vs NCBI vs Ensembl)
+3.  Generate the required reference files from what was downloaded using snakemake rules.
 
-The snippet below needs to be added to your project snakefile before you
-include any of the individual module snakefiles. It adds the
-`reference_files` workflow as a sub-workflow in your project snakefile.
-Essentially, you gain access to the snakemake rules in that workflow,
-which you can trigger by passing files to the `reference_files()`
-function. In this case, the module will ask for specific reference files
-(*e.g.* genome FASTA file, STAR index), and if the file doesn't exist,
-the `reference_files` sub-workflow will create them. For more details,
-check out the [Snakemake Sub-Workflows]() documentation.
+The snippet below needs to be added to your project snakefile before you include any of the individual module snakefiles. It adds the `reference_files` workflow as a sub-workflow in your project snakefile. Essentially, you gain access to the snakemake rules in that workflow, which you can trigger by passing files to the `reference_files()`
+function. In this case, the module will ask for specific reference files (*e.g.* genome FASTA file, STAR index), and if the file doesn't exist, the `reference_files` sub-workflow will create them. For more details, check out the [Snakemake Sub-Workflows](https://snakemake.readthedocs.io/en/v7.3.1/snakefiles/modularization.html#sub-workflows) documentation.
 
 ``` python
 subworkflow reference_files:
-      snakefile:
-         "<path/to/lcr-modules/workflows/reference_files/2.5/reference_files.smk>"
-      configfile:
-         "<path/to/lcr-modules/workflows/reference_files/2.5/config/default.yaml>"
-      workdir:
-         "</path/to/reference_directory/>"
+    snakefile:
+        "<path/to/lcr-modules/workflows/reference_files/2.5/reference_files.smk>"
+    configfile:
+        "<path/to/lcr-modules/workflows/reference_files/2.5/config/default.yaml>"
+    workdir:
+        "</path/to/reference_directory/>"
 ```
 
-The `configfile` field specifies the path to the default
-`reference_files` configuration YAML file, which contains the
-information required for the workflow to run. The `genome_builds`
-section is the most important part of this configuration file. It
-defines the details for each available genome build, including the
-download URL. This enables the portability and thus reproducibility of
-lcr-modules. Each genome build also has a version (*i.e.* `grch37` or
-`grch38`) and a provider (*e.g.* `ensembl`, `ucsc`). This metadata
-allows the `reference_files` workflow to automatically convert between
-the chromosome names of different providers (*e.g.* with and without the
-`chr` prefix).
+The `configfile` field specifies the path to the default `reference_files` configuration YAML file, which contains the information required for the workflow to run. The `genome_builds` section is the most important part of this configuration file. It defines the details for each available genome build, including the download URL. This enables the portability and thus reproducibility of lcr-modules. Each genome build also has a version (*i.e.* `grch37` or `grch38`) and a provider (*e.g.* `ensembl`, `ucsc`). This metadata allows the `reference_files` workflow to automatically convert between the chromosome names of different providers (*e.g.* with and without the `chr` prefix).
 
-The `workdir` field specifies where the reference files will be created.
-Optionally, you can set this to a location shared between multiple
-lcr-modules users to avoid duplicating reference data. If you are
-considering building a shared reference directory, you might want to
-consider pre-populating it using the `prepare_reference_files.smk`
-snakefile. This will generate all of the output files that the
-`reference_files` workflow can produce for every genome build listed in
-the configuration file mentioned above. If you only need one genome
-build, you can remove the unnecessary genome builds from the
-configuration file. A bash script is included in the repository to
-perform this task:
+The `workdir` field specifies where the reference files will be created. Optionally, you can set this to a location shared between multiple lcr-modules users to avoid duplicating reference data. If you are considering building a shared reference directory, you might want to consider pre-populating it using the `prepare_reference_files.smk` snakefile. This will generate all of the output files that the `reference_files` workflow can produce for every genome build listed in the configuration file mentioned above. If you only need one genome build, you can remove the unnecessary genome builds from the configuration file. A bash script is included in the repository to perform this task:
 
 ``` bash
 workflows/reference_files/2.5/prepare_reference_files.sh </path/to/reference_directory> <num_cores>
 ```
 
-One caveat with the `reference_files` workflow is that the rules therein
-don't have any names. This is due to a Snakemake limitation. Rule names
-had to be omitted because this workflow could be included in more than
-one module loaded by the user and Snakemake doesn't allow duplicate rule
-names. As a result, you will be numbered rules (*e.g.* `1`, `2`, etc.)
-in your snakemake logs, such as the example shown below:
+One caveat with the `reference_files` workflow is that the rules therein don't have any names. This is due to a Snakemake limitation. Rule names had to be omitted because this workflow could be included in more than one module loaded by the user and Snakemake doesn't allow duplicate rule names. As a result, you will be numbered rules (*e.g.* `1`, `2`, etc.) in your snakemake logs, such as the example shown below:
 
 ``` 
 Job counts:
@@ -330,16 +202,9 @@ Job counts:
 config["lcr-modules"]
 ```
 
-One of snakemake's most useful features is the ability to separate the
-workflow logic in the snakefiles from the tuneable parameters in the
-configuration files. lcr-modules is configured using
-`module-configuration` and `shared-configuration`. All configuration
-relating to lcr-modules is stored under the `"lcr-modules"` key in the
-snakemake `config` variable. This way, there is no risk of messing up
-any existing configuration created by the user.
+One of snakemake's most useful features is the ability to separate the workflow logic in the snakefiles from the tuneable parameters in the configuration files. lcr-modules is configured using `module-configuration` and `shared-configuration`. All configuration relating to lcr-modules is stored under the `"lcr-modules"` key in the snakemake `config` variable. This way, there is no risk of messing up any existing configuration created by the user.
 
-**Important:** For brevity, the configuration under the `"lcr-modules"`
-key will be referred to as "lcr-modules configuration".
+**Important:** For brevity, the configuration under the `"lcr-modules"` key will be referred to as "lcr-modules configuration".
 
 ## Module Configuration
 
@@ -348,35 +213,29 @@ key will be referred to as "lcr-modules configuration".
 config["lcr-modules"]["<module_name>"]
 ```
 
-Each module in the [lcr-modules repository]() comes bundled with a
-default configuration to get users started. This module configuration is
-stored in the `config/default.yaml` YAML file in module subdirectory.
-These YAML files load the module configuration under module name in the
-lcr-modules configuration. You can see this in the excerpt below, which
-is taken from the `manta` module:
+Each module in the [lcr-modules repository](https://github.com/LCR-BCCRC/lcr-modules) comes bundled with a default configuration to get users started. This module configuration is stored in the `config/default.yaml` YAML file in module subdirectory.
+These YAML files load the module configuration under module name in the lcr-modules configuration. You can see this in the excerpt below, which is taken from the `manta` module:
 
 ``` yaml
 lcr-modules:
-   manta:
-      inputs:
-         # Available wildcards: {seq_type} {genome_build} {sample_id}
-         sample_bam: "__UPDATE__"
-         sample_bai: "__UPDATE__"
-         augment_manta_vcf: "{SCRIPTSDIR}/augment_manta_vcf/1.0/augment_manta_vcf.py"
-      # ...
+    manta:
+        inputs:
+            # Available wildcards: {seq_type} {genome_build} {sample_id}
+            sample_bam: "__UPDATE__"
+            sample_bai: "__UPDATE__"
+            augment_manta_vcf: "{SCRIPTSDIR}/augment_manta_vcf/1.0/augment_manta_vcf.py"
+        # ...
 ```
 
-The intent behind these module configuration files is that any field can
-be (and often should be) updated by the user. In fact, some fields
-**must** be updated before the module can be run. These are indicated by
-the `__UPDATE__` placeholder in the default configuration file. In the
-above excerpt, the two input files `sample_bam` and `sample_bai` are set
-to `__UPDATE__`, indicating that these must be updated by the user.
+The intent behind these module configuration files is that any field can be (and often should be) updated by the user. In fact, some fields **must** be updated before the module can be run. These are indicated by the `__UPDATE__` placeholder in the default configuration file. In the above excerpt, the two input files `sample_bam` and `sample_bai` are set to `__UPDATE__`, indicating that these must be updated by the user. In this specific case, the path to the .bam and associated .bai files is expected, and should contain the aforementioned wildcards, for example:
 
-**Important:** Before running any module, you must search for any
-instances of `__UPDATE__` in the default configuration file. See
-`updating-configuration-values` for different approaches on how to
-override the default configuration for each module.
+``` yaml
+inputs:
+    sample_bam: "data/{sample_id}.bam"
+    sample_bai: "data/{sample_id}.bam.bai"
+```
+
+**Important:** Before running any module, you must search for any instances of `__UPDATE__` in the default configuration file. See `updating-configuration-values` for different approaches on how to override the default configuration for each module.
 
 ## Shared Configuration
 
@@ -385,22 +244,9 @@ override the default configuration for each module.
 config["lcr-modules"]["_shared"]
 ```
 
-One of the components of the `lcr-modules-configuration` is the shared
-configuration. As the name implies, the purpose of this shared
-configuration is to provide some common and relevant information to all
-modules. To avoid clashing with module names, this configuration is
-stored under the `"_shared"` key. (`faq-underscore`)
+One of the components of the `lcr-modules-configuration` is the shared configuration. As the name implies, the purpose of this shared configuration is to provide some common and relevant information to all modules. To avoid clashing with module names, this configuration is stored under the `"_shared"` key. (`faq-underscore`)
 
-**Important:** The configuration of each module is "merged" with the
-shared configuration, and when there are conflicts, the module
-configuration takes precedence. In other words, everything under
-`"_shared"` is used as default values when configuring each module
-unless the `module-configuration` already has a value, which will
-override the shared value. To demonstrate this point, consider the
-following shared configuration and the module configuration before
-merging. Once they have been merged, you can see that `key2` now appears
-in the module configuration using the value from the shared
-configuration, whereas the value for `key1` didn't change.
+**Important:** The configuration of each module is "merged" with the shared configuration, and when there are conflicts, the module configuration takes precedence. In other words, everything under `"_shared"` is used as default values when configuring each module unless the `module-configuration` already has a value, which will override the shared value. To demonstrate this point, consider the following shared configuration and the module configuration before merging. Once they have been merged, you can see that `key2` now appears in the module configuration using the value from the shared configuration, whereas the value for `key1` didn't change.
 
 ``` yaml
 # Shared configuration
@@ -420,65 +266,21 @@ module_x:
    key3: "z"
 ```
 
-This behaviour can be leveraged in a number of ways. For example, by
-setting `unmatched_normal_id` under the `"_shared"` key, you avoid
-having to specify that value for every module that performs paired
-analyses (assuming you have unpaired tumours). That said, if you want to
-use a different `unmatched_normal_id` for a subset of modules, you can
-override the shared value. Another useful instance is the sharing of the
-`sample-table` between modules. This way, the user doesn't have to
-repeatedly provide the same sample table to each module. Note that this
-is only possible because each module automatically filters the samples
-based on the sequencing data types (`seq_type`) listed in their
-`pairing-configuration`.
+This behaviour can be leveraged in a number of ways. For example, by setting `unmatched_normal_id` under the `"_shared"` key, you avoid having to specify that value for every module that performs paired analyses (assuming you have unpaired tumours). That said, if you want to use a different `unmatched_normal_id` for a subset of modules, you can override the shared value. Another useful instance is the sharing of the `sample-table` between modules. This way, the user doesn't have to repeatedly provide the same sample table to each module. Note that this is only possible because each module automatically filters the samples based on the sequencing data types (`seq_type`) listed in their `pairing-configuration`.
 
 ### Common Shared Configuration Fields
 
-- `repository`: This field specifies the file path for the cloned
-  `lcr-modules` repository. This path can be relative to your project
-  snakefile or absolute. **This parameter is required.**
-- `lcr-scripts`: This field specifies the file path for the cloned
-  `lcr-scripts` repository. This path can be relative to your project
-  snakefile or absolute. **This parameter is required.**
-- `root_output_dir`: This field specifies the directory (*e.g.*
-  `"results/"`) where the modules will produce their output files in
-  their respective subdirectories (*e.g.* `results/star-1.0/`,
-  `results/manta-2.0/`). Technically, this shared parameter is optional,
-  as it will default to `"results/"`.
-- `scratch_directory`: This field specifies the directory where large
-  intermediate files can be written without worry of running out of
-  space or clogging snapshots/backups. If set to `null`, the files will
-  be output locally.
-- `unmatched_normal_ids`: This field is optional, but it's useful for
-  specifying the normal samples to use in paired analyses with unpaired
-  tumours. See `handling-unpaired-tumours` for more details and
-  `updating-configuration-values` for an example configuration file
-  where this is provided.
+- `repository`: This field specifies the file path for the cloned `lcr-modules` repository. This path can be relative to your project snakefile or absolute. **This parameter is required.**
+- `lcr-scripts`: This field specifies the file path for the cloned `lcr-scripts` repository. This path can be relative to your project snakefile or absolute. **This parameter is required.**
+- `root_output_dir`: This field specifies the directory (*e.g.* `"results/"`) where the modules will produce their output files in their respective subdirectories (*e.g.* `results/star-1.0/`, `results/manta-2.0/`). Technically, this shared parameter is optional, as it will default to `"results/"`.
+- `scratch_directory`: This field specifies the directory where large intermediate files can be written without worry of running out of space or clogging snapshots/backups. If set to `null`, the files will be output locally.
+- `unmatched_normal_ids`: This field is optional, but it's useful for specifying the normal samples to use in paired analyses with unpaired tumours. See `handling-unpaired-tumours` for more details and `updating-configuration-values` for an example configuration file where this is provided.
 
 #### Handling Unpaired Tumours
 
-Each module has a pairing configuration (`pairing_config`) in their
-default configuration file. This `pairing_config` dictates which
-sequencing data types (`seq_type`) are supported by the module, whether
-the module runs in paired or unpaired mode for each `seq_type`, and if
-so, how it performs these analyses for each `seq_type`. This information
-is ultimately used by the `oncopipe.generate_runs_for_patient` function
-when producing (or not) tumour-normal pairs. If you want to learn more,
-check out the `pairing-configuration` section in the developer
-documentation.
+Each module has a pairing configuration (`pairing_config`) in their default configuration file. This `pairing_config` dictates which sequencing data types (`seq_type`) are supported by the module, whether the module runs in paired or unpaired mode for each `seq_type`, and if so, how it performs these analyses for each `seq_type`. This information is ultimately used by the `oncopipe.generate_runs_for_patient` function when producing (or not) tumour-normal pairs. If you want to learn more, check out the `pairing-configuration` section in the developer documentation.
 
-That said, the user doesn't need to worry about the `pairing_config`
-unless they have unpaired tumour samples or they wish to configure
-modules for new sequencing data types (`seq_type`). If they have
-unpaired tumours, they will need to specify the normal sample IDs to use
-for each `seq_type` and `genome_build`. This is done using the
-`unmatched_normal_ids` key, as demonstrated in the
-`within-the-configuration-file` section. Briefly, the keys under
-`unmatched_normal_ids` take on the form `<seq_type>--<genome_build>`,
-and the values are the sample IDs. Normally, `unmatched_normal_ids` is
-set under `_shared` such that this configuration is inherited by all
-modules, but it can also be provided at the module level if some modules
-should use different unmatched normal samples.
+That said, the user doesn't need to worry about the `pairing_config` unless they have unpaired tumour samples or they wish to configure modules for new sequencing data types (`seq_type`). If they have unpaired tumours, they will need to specify the normal sample IDs to use for each `seq_type` and `genome_build`. This is done using the `unmatched_normal_ids` key, as demonstrated in the `within-the-configuration-file` section. Briefly, the keys under `unmatched_normal_ids` take on the form `<seq_type>--<genome_build>`, and the values are the sample IDs. Normally, `unmatched_normal_ids` is set under `_shared` such that this configuration is inherited by all modules, but it can also be provided at the module level if some modules should use different unmatched normal samples.
 
 ``` yaml
 lcr-modules:
