@@ -27,31 +27,17 @@ Tutorial]().
     and, if need be, Git using conda.
 
     ``` bash
-    # Optional: Create a conda environment for lcr-modules development
-    # conda create -n lcr-modules "python>=3.6"
-    # conda activate lcr-modules
+    conda deactivate
+    git clone https://github.com/LCR-BCCRC/lcr-modules.git
+    git clone https://github.com/LCR-BCCRC/lcr-scripts.git
+    cd lcr-modules/
+    conda env create -f demo/env.yaml
+    conda activate opv12
 
     conda install -c conda-forge cookiecutter
     ```
 
-4.  Clone the [lcr-modules repository]() and the [lcr-scripts
-    repository]().
-
-    ``` bash
-    git clone https://github.com/LCR-BCCRC/lcr-modules.git
-    git clone https://github.com/LCR-BCCRC/lcr-scripts.git
-    ```
-
-5.  Install the custom `oncopipe` python package included in the
-    [lcr-modules repository](), which will also install dependencies
-    such as `snakemake` and `pandas`.
-
-    ``` bash
-    cd lcr-modules/
-    pip install -e oncopipe/
-    ```
-
-6.  Create a new branch from the `master` branch with the format
+4.  Create a new branch from the `master` branch with the format
     `module/<module_name>/1.0`, where `<module_name>` refers to the core
     or defining software tool being used in the module. **Important:**
     Your `<module_name>` should only contain lowercase alphanumerical
@@ -65,7 +51,7 @@ Tutorial]().
     git push -u origin "module/<module_name>/1.0"
     ```
 
-7.  Create a new module based on the `module-template`. Check out the
+5.  Create a new module based on the `module-template`. Check out the
     `module-template` section for details on the fields requested during
     module creation.
 
@@ -78,7 +64,7 @@ Tutorial]().
     git push origin "module/<module_name>/1.0"
     ```
 
-8.  Update the basic module created from the template, which can be
+6.  Update the basic module created from the template, which can be
     found under `modules/<module_name>/1.0/`. Parts that need to be
     updated are indicated by `TODO` comments. You can use the [New
     Module Checklist]() as a guide. These changes should be regularly
@@ -105,7 +91,7 @@ Tutorial]().
     > Running it on a larger dataset will confirm that the commands work
     > on a variety of samples and that the output is sensible.
 
-9.  When you are done with your module, commit any remaining changes and
+7.  When you are done with your module, commit any remaining changes and
     merge the <span class="title-ref">master</span> branch into your
     module branch. You shouldn't have any merge conflicts since any new
     files should be under new versions.
@@ -115,13 +101,13 @@ Tutorial]().
     git push origin "module/<module_name>/1.0"
     ```
 
-10. Submit a pull request (PR) with your module branch. After pushing to
+8. Submit a pull request (PR) with your module branch. After pushing to
     GitHub, you should be able to see a green button to create a new
     pull request on the [lcr-modules repository]() page pushing the
     merge commit. If not, you should be able to create one for your
     branch on the [lcr-modules active branches]() page.
 
-11. Work through the checklist that will appear when you open the PR.
+9. Work through the checklist that will appear when you open the PR.
     Once this checklist is done, you can request someone to review your
     PR. They can test the module if they have time and/or provide
     feedback on its design. Finally, once the reviewer(s) are happy, the
