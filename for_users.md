@@ -141,6 +141,7 @@ In addition, convenient wrappers `dry-run.sh`, `run.sh`, and `snakemake.slurm.sh
 
 The expected project directory structure is illustrated below:
 
+```md
 .
 ├── capture_config.yaml
 ├── capture_Snakefile.smk
@@ -156,7 +157,7 @@ The expected project directory structure is illustrated below:
 ├── results
 ├── run.sh
 └── snakemake.slurm.sh
-
+```
 
 # Reference Files Workflow
 
