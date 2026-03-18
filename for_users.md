@@ -139,6 +139,25 @@ For your convenience and illustration purposes, the demo contains separate snake
 More individual snakefiles can be included to the project snakefile following the same logic as the demonstrated modules.
 In addition, convenient wrappers `dry-run.sh`, `run.sh`, and `snakemake.slurm.sh` are available to use with dry run, local run, and slurm schedulers respectively.
 
+The expected project directory structure is illustrated below:
+
+.
+├── capture_config.yaml
+├── capture_Snakefile.smk
+├── config
+├── data
+├── dry-run.sh
+├── env.yaml
+├── genome_config.yaml
+├── genome_Snakefile.smk
+├── mrna_config.yaml
+├── mrna_Snakefile.smk
+├── reference
+├── results
+├── run.sh
+└── snakemake.slurm.sh
+
+
 # Reference Files Workflow
 
 The `reference_files` workflow serves many purposes. In general, it simplifies the deployment of lcr-modules for any reference genome. This approach ensures that the steps required to generate any reference file are tracked in a snakefile, ensuring their reproducibility. This is achieved by:
