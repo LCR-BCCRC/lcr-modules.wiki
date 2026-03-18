@@ -145,16 +145,16 @@ The expected project directory structure is illustrated below:
 .
 ├── capture_config.yaml
 ├── capture_Snakefile.smk
-├── config
-├── data
+├── config/
+├── data/
 ├── dry-run.sh
 ├── env.yaml
 ├── genome_config.yaml
 ├── genome_Snakefile.smk
 ├── mrna_config.yaml
 ├── mrna_Snakefile.smk
-├── reference
-├── results
+├── reference/
+├── results/
 ├── run.sh
 └── snakemake.slurm.sh
 ```
